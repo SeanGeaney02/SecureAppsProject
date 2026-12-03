@@ -1,0 +1,1 @@
+document.querySelectorAll('.dangerous-form').forEach(form=>form.addEventListener('submit',e=>{if(!confirm('Delete this task permanently?'))e.preventDefault();}));

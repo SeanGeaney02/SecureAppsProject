@@ -1,0 +1,22 @@
+{
+  "name": "securetask-baseline",
+  "version": "1.0.0",
+  "description": "Functional baseline task management application for the Secure Application Programming project",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "init-db": "node scripts/init-db.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  },
+  "devDependencies": {"nodemon": "^3.1.9"},
+  "engines": {"node": ">=20"}
+}
