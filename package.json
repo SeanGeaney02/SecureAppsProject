@@ -17,6 +17,11 @@
     "express": "^4.21.2",
     "express-session": "^1.18.1"
   },
-  "devDependencies": {"nodemon": "^3.1.9"},
-  "engines": {"node": ">=20"}
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
