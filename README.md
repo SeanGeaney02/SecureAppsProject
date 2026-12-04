@@ -11,7 +11,7 @@ A complete, deliberately small task-management/checklist web application. This i
 - Ownership and role checks in the baseline
 
 ## Requirements
-- Node.js 20 or newer
+- Node.js
 - npm
 
 ## Run
