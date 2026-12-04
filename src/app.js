@@ -10,5 +10,10 @@ app.get('/',(req,res)=>res.redirect(req.session.user?'/tasks':'/login'));
 app.use(require('./routes/auth')); app.use('/tasks',require('./routes/tasks')); app.use('/admin',require('./routes/admin'));
 app.use((req,res)=>res.status(404).render('error',{title:'Not found',message:'The requested page was not found.'}));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).render('error',{title:'Application error',message:'Something went wrong. Please try again.'});});
-const port=Number(process.env.PORT)||3000; if(require.main===module)app.listen(port,()=>console.log(`Task Manager running at http://localhost:${port}`));
+const port = Number(process.env.PORT) || 3000;
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Task Manager running at http://localhost:${port}`);
+    });
+}
 module.exports=app;
