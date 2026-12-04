@@ -1,6 +1,6 @@
-# SecureTask Baseline
+# Task Manager Base
 
-A complete, deliberately small task-management/checklist web application. This is the **functional baseline** to understand and diagram before creating separate `insecure` and `secure` branches.
+A complete, deliberately small task-management/checklist web application. This is the functional app to understand and diagram before creating separate `insecure` and `secure` branches.
 
 ## Features
 - Register, login and logout
