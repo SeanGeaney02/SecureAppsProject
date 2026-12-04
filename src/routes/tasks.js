@@ -7,10 +7,27 @@ const router=express.Router(); router.use(requireAuth);
 
 function taskForUser(taskId,userId){ return db.prepare('SELECT * FROM tasks WHERE id=? AND user_id=?').get(taskId,userId); }
 function decorate(task){ const items=db.prepare('SELECT * FROM checklist_items WHERE task_id=? ORDER BY position,id').all(task.id); return {...task,items,progress:calculateProgress(items)}; }
-router.get('/',(req,res)=>{
-  const q=(req.query.q||'').trim(); const status=req.query.status||'all'; let sql='SELECT * FROM tasks WHERE user_id = ?'; const params=[req.session.user.id];
-  if(q){sql+=' AND (title LIKE ? OR description LIKE ?)'; params.push(`%${q}%`,`%${q}%`);} if(['todo','completed'].includes(status)){sql+=' AND status=?';params.push(status);} sql+=' ORDER BY created_at DESC';
-  const tasks=db.prepare(sql).all(...params).map(decorate); res.render('tasks/index',{title:'My Tasks',tasks,q,status});
+router.get('/', (req, res) => {
+    const q = (req.query.q || '').trim();
+    const status = req.query.status || 'all';
+    let sql = `SELECT * FROM tasks WHERE user_id = ${req.session.user.id}`;
+    if (q) {
+    sql = `SELECT * FROM tasks WHERE title LIKE '%${q}%' OR description LIKE '%${q}%'`;
+}
+    if (['todo', 'completed'].includes(status)) {
+        sql += ` AND status='${status}'`;
+    }
+    sql += ' ORDER BY created_at DESC';
+
+const tasks = db.prepare(sql).all().map(decorate);
+
+    res.render('tasks/index', {
+        title: 'My Tasks',
+        tasks,
+        q,
+        status
+    });
+
 });
 router.get('/new',(req,res)=>res.render('tasks/form',{title:'New Task',task:null,error:null,checklistText:''}));
 router.post('/',(req,res)=>{
